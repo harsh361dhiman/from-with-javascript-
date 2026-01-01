@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+        .loginModal{
+            width: 30%;
+            height: 100vh;
+            position: fixed;
+            padding: 40px;
+            top: 0;
+            right: -500px;
+            transition: 0.5s;
+            background-color: #ccc;
+        }
+        .loginModal span{
+            font-size: 30px;
+            cursor: pointer;
+        }
+        .headingModal{
+            display: flex;
+            margin-top: 50px;
+            justify-content: space-between;
+        }
+        .headingModal h3{
+            font-size: 25px;
+            font-weight: 300;
+        }
+        .headingModal p{
+            font-size: 1rem;
+            padding: 10px;
+            font-weight: 5px;
+        }
+        .loginModal form label{
+            display: block;
+        }
+        .loginModal form input{
+            width: 100%;
+            height: 40px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .loginModal form button{
+            width: 100%;
+            height: 40px;
+            border-radius: 5px;
+            margin-top: 10px;
+            background-color: #221f1f;
+            color: #fff;
+            border: none;
+        }
+        .loginModal form p{
+            text-align: center;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+        .loginModal form p a{
+            text-decoration: none;
+            color: blue;
+        }
+        .showModal{
+            right: 0px;
+        }
+    </style>
+</head>
+<body>
+    <button id="login">Login</button>
+    <div class="loginModal">
+        <span>&times;</span>
+        <div class="headingModal">
+            <h3>Login</h3>
+            <p>use email, instead</p>
+        </div> 
+        <form action="">
+            <label for="">Mobile Number  
+            </label>
+            <input type="text">
+            <button>Login</button>
+            <p>Don't have an account? <a href="">Create an account</a></p> 
+        </form>
+               
+    </div>
+    
+</body>
+<script>
+    let loginBtn = document.querySelector('#login');
+    let closeBtn = document.querySelector('.loginModal span');
+    let loginModalElement = document.querySelector('.loginModal');
+    loginBtn.addEventListener('click',()=>{
+        loginModalElement.classList.add('showModal');
+    })
+    closeBtn.addEventListener('click',()=>{
+        loginModalElement.classList.remove('showModal');
+    })
+</script>
+</html>
